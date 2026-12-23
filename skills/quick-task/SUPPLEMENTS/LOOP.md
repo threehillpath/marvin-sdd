@@ -114,7 +114,9 @@ git -C <worktree-path> push
 
 Target `main`. A Task has no arch/impl hierarchy or intermediate branch to PR into — the Task branch merges straight to `main`.
 
-Read `../../SHARED/PR_TEMPLATE.md` and use the **Task PR** template.
+Read `<absolute-path-to>/skills/SHARED/PR_TEMPLATE.md` and use the **Task PR** template.
+
+In the PR's Notes section, record every place the diff differs from the spec (a changed interface, added or omitted behaviour, an interpretation you chose) and why. Reviewers treat an unrecorded difference as a defect.
 
 ```bash
 gh pr create --repo <repo> \
@@ -141,6 +143,8 @@ Report back to the `quick-task` caller:
 - PR number
 - Test results (pass count, any skipped)
 - List of success criteria completed
+- Anything requiring manual verification (UI steps)
+- Anything that differs from the spec, anything you assumed, and any step or check that failed or was skipped
 
 ## 6. Handling correction commits after the PR is open
 

@@ -160,24 +160,18 @@ EOF
 
 If a line is outside the diff, include that finding in the top-level review body under "Findings without anchorable line" instead. Do not stop for one bad anchor.
 
-Submit the top-level review:
+Submit the top-level review. Set the event flag from the verdict: `--approve`, `--request-changes`, or `--comment`. GitHub rejects the first two on a PR you authored; when it does, resubmit with `--comment`. The `**Verdict**` line in the body keeps the verdict visible either way. Append any "Findings without anchorable line" section to the same body.
 
 ```bash
-case "$VERDICT" in
-  approve)         EVENT=APPROVE ;;
-  request-changes) EVENT=REQUEST_CHANGES ;;
-  comment)         EVENT=COMMENT ;;
-esac
+gh pr review <pr-number> --repo <repo> <event-flag> --body "$(cat <<'EOF'
+**Verdict**: <verdict>
 
-gh pr review <pr-number> --repo <repo> --$EVENT --body "$(cat <<'EOF'
 <summary paragraph>
 
 Findings recorded inline. See <count> blocking and <count> nit comments below.
 EOF
 )"
 ```
-
-Note: if the repo owner is the same user running the review, GitHub will reject `APPROVE` — use `COMMENT` instead.
 
 ### 6. Cache the findings JSON
 

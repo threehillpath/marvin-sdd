@@ -2,7 +2,7 @@
 
 This rubric is loaded by `red-team-plan` and passed verbatim to the fresh-context `plan-red-teamer` sub-agent that critiques an implementation plan **before** it is split into phases. The reviewer's output is parsed by the orchestrator using `PLAN_RED_TEAM_FORMAT.md`.
 
-The reviewer reads the rubric, the impl plan body, the parent arch plan, the source issue, and a code digest of the relevant files — then produces a structured findings JSON. The reviewer does not edit the plan; it only reports.
+The reviewer reads the rubric, the impl plan body, the parent arch plan, the source issue, and the source files the plan touches — then produces a structured findings JSON. The reviewer does not edit the plan; it only reports.
 
 ## Stance
 
@@ -80,7 +80,7 @@ A function signature, schema column, route, event payload, or config key in the 
 
 - Signature does not carry a value the behavior section says it must use.
 - Schema column type cannot represent a state the behavior describes.
-- Route or RPC name conflicts with an existing one or violates a naming convention visible in the digest.
+- Route or RPC name conflicts with an existing one or violates a naming convention visible in the source.
 - Payload shape couples to an internal type that callers should not see.
 
 ### `integration-risk` — Cross-system effects the plan does not account for
@@ -103,7 +103,7 @@ Each finding is either `blocking` or `concern`.
 - `phase-ordering` issues that would force `phase-split` to produce circular phases.
 - `tdd-gap` where the entry point cannot falsify the behavior.
 - `success-criteria` that allow the plan to ship without the objective being met.
-- `interface-risk` where the named contract is provably wrong against the digest.
+- `interface-risk` where the named contract is provably wrong against the source.
 - `integration-risk` for boundaries that would block deployment or break security.
 
 **Concern** — the plan can proceed; the author may choose to address. Use for:

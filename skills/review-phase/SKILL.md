@@ -149,17 +149,6 @@ Then ask: **"Post this as a GitHub PR review on #<pr-number>? (yes / edit / canc
 
 Build a `gh pr review` call. Inline comments are posted via the GitHub API since `gh pr review` itself does not support per-line comments.
 
-For the review body (top-level summary):
-
-```bash
-REVIEW_BODY="$(cat <<'EOF'
-<summary paragraph>
-
-Findings recorded inline. See <count> blocking and <count> nit comments below.
-EOF
-)"
-```
-
 For each finding, post an inline comment via the API. Use the head SHA from the PR:
 
 ```bash
@@ -184,16 +173,17 @@ EOF
 )"
 ```
 
-After all inline comments are posted, submit the top-level review:
+After all inline comments are posted, submit the top-level review. Set the event flag from the verdict: `--approve`, `--request-changes`, or `--comment`. GitHub rejects the first two on a PR you authored; when it does, resubmit with `--comment`. The `**Verdict**` line in the body keeps the verdict visible either way. Append any "Findings without anchorable line" section to the same body.
 
 ```bash
-case "$VERDICT" in
-  approve)         EVENT=APPROVE ;;
-  request-changes) EVENT=REQUEST_CHANGES ;;
-  comment)         EVENT=COMMENT ;;
-esac
+gh pr review <pr-number> --repo <repo> <event-flag> --body "$(cat <<'EOF'
+**Verdict**: <verdict>
 
-gh pr review <pr-number> --repo <repo> --$EVENT --body "$REVIEW_BODY"
+<summary paragraph>
+
+Findings recorded inline. See <count> blocking and <count> nit comments below.
+EOF
+)"
 ```
 
 If any inline comment POST fails (e.g. line is outside the diff), fall back to including that finding in the top-level review body under a "Findings without anchorable line" section. Do not stop the rest of the run for one bad anchor.

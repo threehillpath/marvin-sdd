@@ -81,11 +81,11 @@ Each finding is either `blocking` or `concern`.
 - Any `interface-divergence` that is not documented in PR Notes — callers will rely on the wrong shape.
 - `out-of-scope` changes that touch shared modules or shipped contracts (others will inherit the change unintentionally).
 - `undocumented-change` that adds behavior with security, persistence, or external-API implications.
-- `omission` of items that are required for the success criteria to be `met`.
+- `omission` of items that are required for the success criteria to be `met`, when auditing an open PR.
 
 **Concern** — worth surfacing; the implementer may choose to address. Use for:
 - `out-of-scope` changes that are local, harmless, and arguably improve readability.
-- `omission` of items that are tracked by an `unmet` criterion (already captured in Part 1).
+- `omission` found in a worktree audit (the work is still in progress, and Part 1 already captures it as `unmet`), or of items no success criterion depends on.
 - Stylistic divergences that are not contractual.
 
 If unsure, prefer `blocking` for anything that ships a contract the spec did not authorize; prefer `concern` for anything local and reversible.
@@ -96,7 +96,7 @@ If unsure, prefer `blocking` for anything that ships a contract the spec did not
 - Does not edit files.
 - Does not duplicate the full review rubric — leave correctness, security, TDD-quality, and self-review checks to `review-phase`. The drift check is *only* coverage and containment.
 - Does not flag pre-existing code outside the diff.
-- Does not propose redesigns. `suggested_action` is one of: remove from this phase, move to a follow-up issue, document in PR Notes, revise to match spec.
+- Does not propose redesigns. `suggested_action` is one of: remove from this phase, move to a follow-up issue, document in PR Notes, revise to match spec, implement before opening PR.
 
 ## Suggested-action discipline
 

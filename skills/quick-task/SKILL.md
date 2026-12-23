@@ -155,7 +155,7 @@ Spawn the `plan-workflow:tdd-implementer` agent (sonnet at `high` effort — set
 - Paths only for the relevant source files identified in A3.
 - The task branch and the **absolute** worktree path resolved above (the repo-relative form from A2 does not work from the sub-agent's working directory).
 - Test commands from `.claude/plan-workflow-config.yml`.
-- The full text of `SUPPLEMENTS/LOOP.md`, pasted verbatim: it is the sub-agent's procedure and it has no other way to read it.
+- The full text of `SUPPLEMENTS/LOOP.md`, pasted verbatim: it is the sub-agent's procedure and it has no other way to read it. Replace `<absolute-path-to>` with the plugin's absolute path.
 
 The sub-agent must not pause for user confirmation except on unresolvable failure or ambiguity. Capture its returned PR number, PR URL, and summary. If it stops instead and its report says progress has stalled on multiple criteria, offer to re-spawn it with `model: "opus"` (the Agent call's `model` overrides the agent definition) and the same prompt plus the stalled run's report; the worktree keeps every criterion already committed.
 
@@ -164,7 +164,7 @@ The sub-agent must not pause for user confirmation except on unresolvable failur
 Immediately after the implement-loop sub-agent returns, spawn a second, independent sub-agent to review the PR it opened:
 
 - `subagent_type: "plan-workflow:code-reviewer"` (opus at `xhigh` effort, read-only tools — set in `agents/code-reviewer.md`), no worktree isolation (fresh context).
-- Prompt: read `../SHARED/REVIEW_FINDING_FORMAT.md` first (output schema), then `../SHARED/REVIEW_RUBRIC.md` (rubric) — apply the rubric to the PR diff (`gh pr diff <pr-number> --repo <repo>`). For `spec-drift`, anchor on the Task issue's Success Criteria section read together with source issue `$0`'s Problem Statement and Scope, per the rubric's Task clause. The sub-agent fetches the Task issue (`gh issue view <task-issue> --repo <repo> --json title,body`) and the PR (`gh pr view <pr-number> --repo <repo> --json title,body,commits,files`) itself. Return only the JSON object specified in `REVIEW_FINDING_FORMAT.md` — no surrounding prose, no code fence.
+- Prompt (give both files as absolute paths; the sub-agent cannot resolve plugin-relative ones): read `<absolute-path-to>/skills/SHARED/REVIEW_FINDING_FORMAT.md` first (output schema), then `<absolute-path-to>/skills/SHARED/REVIEW_RUBRIC.md` (rubric) — apply the rubric to the PR diff (`gh pr diff <pr-number> --repo <repo>`). For `spec-drift`, anchor on the Task issue's Success Criteria section read together with source issue `$0`'s Problem Statement and Scope, per the rubric's Task clause. The sub-agent fetches the Task issue (`gh issue view <task-issue> --repo <repo> --json title,body`) and the PR (`gh pr view <pr-number> --repo <repo> --json title,body,commits,files`) itself. Return only the JSON object specified in `REVIEW_FINDING_FORMAT.md` — no surrounding prose, no code fence.
 
 Parse and validate the response the same way `review-phase` does: shape matches `REVIEW_FINDING_FORMAT.md` (`summary`, `verdict`, `blocking`, `nits`); `verdict` is consistent with the arrays (`approve` requires both empty, `request-changes` requires `blocking` non-empty, `comment` requires `blocking` empty and `nits` non-empty); every finding has all required fields and a recognized `category`. If validation fails, re-spawn once with feedback; after two failures, stop and show the user the raw response.
 
@@ -219,6 +219,8 @@ marvin pr find "<title_prefix.task>" --state any
 - **Found and merged**: proceed to **B13**.
 
 ### B13. Cleanup
+
+Removal is forced and discards uncommitted work. If the directory exists, run `git -C <worktree_path> status --porcelain` first; if it prints anything, show the user and ask before removing.
 
 ```bash
 marvin board move <task-issue> done

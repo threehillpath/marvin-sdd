@@ -32,7 +32,7 @@ Extract the plan identifier and phase number from the issue title:
 marvin parse title "<issue title>"
 ```
 
-Read the `plan_number:` line (e.g. `plan-00042`) and `phase:` line (e.g. `3`) from the output. Use `plan_number` wherever `<plan>` appears in subsequent steps. The phase identifier for cache naming is formed as `phase-XXXXX-N` (e.g. `phase-00042-3`). Also read the `plan:` line (e.g. `2`) — needed for the `names derive` call below.
+Read the `plan_number:` line (e.g. `plan-00042`) and `phase:` line (e.g. `3`) from the output. Use `plan_number` wherever `<plan>` appears in subsequent steps. The phase identifier for cache naming is formed as `phase-XXXXX-N` (e.g. `phase-00042-3`). Also read the `plan:` line (e.g. `2`; call it `<plan-int>`) — `names derive` takes this integer, not `plan_number`.
 
 Resolve `<type>`: fetch the impl plan issue's labels and check for `bug` or `enhancement` — per `../SHARED/LABELS.md`, the impl plan issue carries forward the source issue's type label. If `bug` is present, `<type>` is `bug`; otherwise (including when neither label is present) `<type>` is `feature`.
 
@@ -43,7 +43,7 @@ gh issue view <impl-plan-issue> --repo <repo> --json labels
 Resolve the trunk branch name and worktree path:
 
 ```bash
-marvin names derive <plan> --type <type> --phase <phase>
+marvin names derive <plan-int> --type <type> --phase <phase>
 ```
 
 Read the `main_branch:` and `worktree_path:` lines from the output. `worktree_path` is relative to the repo root, not absolute — resolve it before using it in any `test`, `git -C`, or file-read command:

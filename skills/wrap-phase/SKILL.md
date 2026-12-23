@@ -30,12 +30,15 @@ marvin parse title "<issue title>"
 marvin pr find "[PLAN-XXXXX-N]" --state merged
 ```
 
-Read the `plan_number:` line from `marvin parse` output (e.g. `plan-00042`) and use it as `<plan>` in subsequent steps. Also read the `plan:` line (e.g. `2`), `phase:` line (e.g. `3`), and `slug:` line (e.g. `role-assignment-ui`) — `plan`/`phase` are needed for `marvin names derive` below, and `slug` names the per-phase doc file rendered in step 5. The output from `marvin pr find` includes `found:`, `number:`, `url:`, and `state:` lines — capture `number:` and `url:` for later steps. If `found` is `false`, stop: "No merged PR found for phase #$0 — has it been merged yet?". If `marvin` exits with code 2, surface to the user: "Configuration missing — run `/configure-plan-plugin` first."
+Read the `plan_number:` line from `marvin parse` output (e.g. `plan-00042`) and use it as `<plan>` in subsequent steps. Also read the `plan:` line (e.g. `2`), `phase:` line (e.g. `3`), and `slug:` line (e.g. `role-assignment-ui`) — `plan` (call it `<plan-int>`) and `phase` are needed for `marvin names derive` below, and `slug` names the per-phase doc file rendered in step 5. The output from `marvin pr find` includes `found:`, `number:`, `url:`, and `state:` lines — capture `number:` and `url:` for later steps. If `found` is `false`, stop: "No merged PR found for phase #$0 — has it been merged yet?". If `marvin` exits with code 2, surface to the user: "Configuration missing — run `/configure-plan-plugin` first."
 
 Also derive the trunk branch and worktree path now — both are needed later (branch verification in step 3, worktree removal in step 8) and this is one call:
 
+Resolve `<type>` first, so a bug plan gets its `bug/` trunk branch: `bug` if the impl plan issue has the `bug` label, otherwise `feature` (see `../SHARED/LABELS.md`).
+
 ```bash
-marvin names derive <plan> --phase <phase>
+gh issue view $1 --repo <repo> --json labels
+marvin names derive <plan-int> --type <type> --phase <phase>
 ```
 
 Read the `main_branch:` line (call it `<main_branch>` for the rest of this skill) and the `worktree_path:` line.

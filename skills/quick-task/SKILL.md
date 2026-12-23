@@ -220,6 +220,8 @@ marvin pr find "<title_prefix.task>" --state any
 
 ### B13. Cleanup
 
+Removal is forced and discards uncommitted work. If the directory exists, run `git -C <worktree_path> status --porcelain` first; if it prints anything, show the user and ask before removing.
+
 ```bash
 marvin board move <task-issue> done
 gh issue close <task-issue> --repo <repo> --reason completed

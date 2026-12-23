@@ -62,6 +62,8 @@ If not found, stop: "Trunk branch `<main_branch>` not found. Run `/start-impl <i
 
 Create the phase branch from the impl branch and add a worktree for it. This gives the sub-agent a correctly-based working directory without relying on the Agent tool to set up the branch.
 
+If the worktree path already exists from a prior run, show the user `git -C <worktree_path> status --porcelain` and ask before removing it: removal is forced and discards uncommitted work. Only after they agree, run `marvin worktree remove <worktree_path>` and `marvin worktree prune`, then add it again.
+
 ```bash
 marvin worktree add <worktree_path> <phase_branch> <main_branch>
 ```
@@ -72,15 +74,6 @@ marvin worktree add <worktree_path> <phase_branch> <main_branch>
 - **Local branch already exists**: exits 1 with a clear message — a previous run left it behind. Stop and ask the user how to proceed — options are (a) reuse the existing branch by running `git worktree add <worktree_path> <phase_branch>` directly (`marvin worktree add` refuses when a local branch exists without a matching worktree mapping), or (b) delete the branch (`git branch -D <phase_branch>`) and then re-run `marvin worktree add`.
 
 If `marvin` exits with code 2, surface to the user: "Configuration missing — run `/configure-plan-plugin` first."
-
-If the worktree path already exists from a prior failed run, remove it first:
-
-```bash
-marvin worktree remove <worktree_path>
-marvin worktree prune
-```
-
-After confirming with the user, then re-add the worktree.
 
 `worktree_path` as derived in step 2 is relative to the repo root, not absolute. Resolve it to an absolute path before passing it to the sub-agent in step 4:
 

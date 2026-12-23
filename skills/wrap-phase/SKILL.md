@@ -144,7 +144,7 @@ If `marvin` exits with code 2, surface to the user: "Configuration missing — r
 
 ### 10. Remove the phase worktree and clear the findings cache
 
-The phase worktree was created by `/implement-phase` and left in place for review. Its path is `<worktree_path>` from step 1 — remove it:
+The phase worktree was created by `/implement-phase` and left in place for review. Its path is `<worktree_path>` from step 1. Removal is forced and discards uncommitted work. If the directory exists, run `git -C <worktree_path> status --porcelain` first; if it prints anything, show the user and ask before removing. Then remove it:
 
 ```bash
 marvin worktree remove <worktree_path>

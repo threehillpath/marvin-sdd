@@ -23,7 +23,7 @@ The red-team sub-agent (spawned by `red-team-plan`) returns a single JSON object
   "summary": "<one sentence — fits in an issue comment header>",
   "details": "<longer explanation: why this is a problem, what the consequence is>",
   "suggested_revision": "<concrete change to the plan — section/bullet/sentence level if possible>",
-  "evidence": "<quoted text from the plan, code-digest reference, or named gap>"
+  "evidence": "<quoted text from the plan, file:line reference, or named gap>"
 }
 ```
 
@@ -35,7 +35,7 @@ The red-team sub-agent (spawned by `red-team-plan`) returns a single JSON object
 - **`summary`** — one sentence, ≤ 120 chars. Will appear as the first line of the rendered finding.
 - **`details`** — full explanation. Markdown allowed. Be terse but include enough that the author can verify without re-reading the rubric.
 - **`suggested_revision`** — see "Suggested-revision discipline" in `PLAN_RED_TEAM_RUBRIC.md`. Concrete and minimal.
-- **`evidence`** — what makes the reviewer confident this is real. A quoted line from the plan, a code-digest reference, or a specific absence. Helps the user verify quickly and gives an auto-revise loop something to anchor against.
+- **`evidence`** — what makes the reviewer confident this is real. A quoted line from the plan, a file:line reference, or a specific absence. Helps the user verify quickly and gives an auto-revise loop something to anchor against.
 
 ## Verdict semantics
 

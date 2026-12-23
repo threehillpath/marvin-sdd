@@ -6,7 +6,7 @@ allowed-tools: Bash, Read, Agent
 model: sonnet
 ---
 
-Run after `/impl-plan` produces an implementation plan, before `/phase-split`. Spawns the fresh-context `plan-red-teamer` sub-agent (opus at `xhigh` effort) that reads the impl plan, the parent arch plan, the source issue, and a code digest of the relevant files, then applies the rubric in `../SHARED/PLAN_RED_TEAM_RUBRIC.md` and returns structured findings per `../SHARED/PLAN_RED_TEAM_FORMAT.md`. Orchestrator presents findings, then on approval posts a single critique comment on the impl plan issue.
+Run after `/impl-plan` produces an implementation plan, before `/phase-split`. Spawns the fresh-context `plan-red-teamer` sub-agent (opus at `xhigh` effort) that reads the impl plan, the parent arch plan, the source issue, and the source files the plan touches, then applies the rubric in `../SHARED/PLAN_RED_TEAM_RUBRIC.md` and returns structured findings per `../SHARED/PLAN_RED_TEAM_FORMAT.md`. Orchestrator presents findings, then on approval posts a single critique comment on the impl plan issue.
 
 The red-team is a check on the plan, not the code. It surfaces hidden assumptions, missing dependencies, phase-ordering risks, weak TDD entry points, and unfalsifiable success criteria — the failure modes whose cost compounds across every phase if not caught here.
 

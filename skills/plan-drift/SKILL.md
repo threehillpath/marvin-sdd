@@ -173,7 +173,7 @@ Then ask:
   - `yes` — post as a PR comment.
   - `phase-issue` — post as a comment on the phase issue instead (useful when the PR comment thread is reserved for review-phase output).
   - `save-only` — write the JSON to disk but do not post.
-  - `cancel` — discard.
+  - `cancel` — do not post (the findings are still cached).
 - **Worktree mode**: "Post this as a comment on phase issue #$0? (yes / save-only / cancel)"
 
 Default to `save-only` if the user gives an ambiguous response — the JSON on disk is always the source of truth.
@@ -245,6 +245,6 @@ Report:
 - Cached findings path (`.claude/cache/<plan>/drift/<phase-ident>.json`)
 
 Recommend the next step based on verdict:
-- **`aligned`**: "Diff matches spec. Open the PR with `/implement-phase` (if not already), or proceed to `/review-phase $0`."
+- **`aligned`**: "Diff matches spec. Open the PR with `/finish-phase $0` (if not already open), then `/review-phase $0`."
 - **`attention`**: "Continue implementation. Re-run `/plan-drift $0` before opening the PR."
 - **`revise`**: "Address blocking findings — remove out-of-scope changes, document divergences in PR Notes, or fix interface mismatches. Then re-run `/plan-drift $0`."

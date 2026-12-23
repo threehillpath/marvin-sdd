@@ -58,7 +58,7 @@ The drift sub-agent (spawned by `plan-drift`) returns a single JSON object in th
 The reviewer chooses the verdict based on coverage and containment together:
 
 - **`aligned`** — every criterion is `met` *and* both finding arrays are empty. The phase is ready to open (or merge) its PR with respect to drift.
-- **`attention`** — at least one criterion is `partial`/`unmet`/`unverifiable`, but `blocking` is empty. Implementation is in progress or has minor concerns; nothing requires correction yet.
+- **`attention`** — `blocking` is empty, and either a criterion is not `met` or `concerns` is non-empty. Implementation is in progress or has minor concerns; nothing requires correction yet.
 - **`revise`** — `blocking` is non-empty. The diff has out-of-scope work, undocumented divergence, or required-omission findings that must be addressed (or recorded in PR Notes) before the phase ships.
 
 The orchestrator validates that the verdict matches the contents.

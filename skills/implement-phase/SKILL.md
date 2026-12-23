@@ -104,7 +104,7 @@ Spawn the `plan-workflow:tdd-implementer` agent (sonnet at `high` effort — set
 5. Absolute worktree path: `<absolute_worktree_path>` (resolved in step 2b via `marvin worktree resolve`).
 6. Repo: `<repo>`.
 7. Test commands from `.claude/plan-workflow-config.yml`.
-8. Full instructions from `SUPPLEMENTS/LOOP.md` (paste this verbatim — it is the agent's primary procedural guide).
+8. Full instructions from `SUPPLEMENTS/LOOP.md` (paste this verbatim — it is the agent's primary procedural guide — except that `<absolute-path-to>` becomes the plugin's absolute path, since the sub-agent cannot resolve plugin-relative paths).
 
 The sub-agent must not pause for user confirmation except on unresolvable failure or ambiguity.
 

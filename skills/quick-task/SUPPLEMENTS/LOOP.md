@@ -114,7 +114,7 @@ git -C <worktree-path> push
 
 Target `main`. A Task has no arch/impl hierarchy or intermediate branch to PR into — the Task branch merges straight to `main`.
 
-Read `../../SHARED/PR_TEMPLATE.md` and use the **Task PR** template.
+Read `<absolute-path-to>/skills/SHARED/PR_TEMPLATE.md` and use the **Task PR** template.
 
 ```bash
 gh pr create --repo <repo> \

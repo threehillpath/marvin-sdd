@@ -114,7 +114,7 @@ git -C <worktree-path> push
 
 Target the implementation branch — **not main**.
 
-Read `../../SHARED/PR_TEMPLATE.md` and use the **Phase PR** template.
+Read `<absolute-path-to>/skills/SHARED/PR_TEMPLATE.md` and use the **Phase PR** template.
 
 ```bash
 gh pr create --repo <repo> \
